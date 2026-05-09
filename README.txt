@@ -1,150 +1,78 @@
-Projet Deep Learning
+# Projet Deep Learning - PFA
 
-Auteur
+## 📌 Description
 
+Ce projet de fin d'année (PFA) a pour objectif de créer une plateforme intelligente basée sur le Deep Learning et le traitement des données.
 
-Nom : Ayoub Louraoui
-Matiere : Deep Learning
-Encadrant : M. Mestari Mohammed
-Année : 2025–2026
+Le système permet :
 
+* Le scraping des données depuis plusieurs sources
+* Le nettoyage et le traitement des données
+* L’analyse NLP (Natural Language Processing)
+* L’utilisation du Machine Learning / Deep Learning
+* L’organisation des données dans une architecture pipeline
 
-📌 Description du projet
+---
 
-Ce projet consiste à concevoir, implémenter et comparer plusieurs architectures de deep learning adaptées à différents types de données :
+## 🛠️ Technologies utilisées
 
-🔵 Données tabulaires → MLP
-🟢 Images → CNN
-🔴 Données séquentielles → RNN / LSTM / GRU / Seq2Seq
+* Python
+* Pandas
+* NumPy
+* Scikit-learn
+* TensorFlow / PyTorch
+* BeautifulSoup
+* SQLite
+* Git & GitHub
 
-L’objectif est de montrer que chaque type de données nécessite une architecture spécifique pour obtenir des performances optimales.
+---
 
-📂 Contenu du projet
-Ayoub_Louraoui_4IADM_G1_Projet_Deep_Learning/
-├── projet_deep_learning_complet.py   # Code source principal
-├── notebook.ipynb                   # Notebook
-├── Rapport.PDF	              # Rapport complet
-├── resultats_projet		      # les courbes
-├── models/                          # Modèles sauvegardés
-│   ├── best_mlp_model.pth
-│   ├── best_cnn_model.pth
-│   ├── best_gru_model.pth
-│   └── best_seq2seq_model.pth
-└── README.md                        # Ce fichier
+## 📂 Structure du projet
 
-🧠 Partie I – MLP (Données tabulaires)
-🎯 Objectif
+```bash
+Projet_DeepLearning/
+│
+├── data/
+├── models/
+├── notebooks/
+├── scraper/
+├── processing/
+├── results/
+├── main.py
+└── README.md
+```
 
-Classification supervisée avec un perceptron multi-couche (MLP).
+---
 
-⚙️ Dataset
-Breast Cancer Wisconsin
+## 🚀 Fonctionnalités
 
-🔧 Méthodes testées
-nn.Sequential
-Classe personnalisée
-Initialisations :
-Gaussienne
-Constante
-Xavier
+* Scraping automatique des données
+* Nettoyage et préparation des datasets
+* Analyse intelligente des données
+* Entraînement des modèles Deep Learning
+* Visualisation des résultats
 
+---
 
-📊 Résultats
-Méthode	Accuracy	F1-score
-Initialisation Gaussienne	~96%	~0.96
-Initialisation Constante	Faible	Mauvaise
-Xavier (meilleur)	~97%	~0.97
+## ⚙️ Installation
 
+```bash
+git clone https://github.com/AyoubLro/Projet_DeepLearning.git
+cd Projet_DeepLearning
+pip install -r requirements.txt
+```
 
-🧾 Conclusion
-MLP performant pour données tabulaires
-Sensible à la normalisation
-Ne capture pas la structure complexe des données
+---
 
+## ▶️ Exécution
 
-🖼️ Partie II – CNN (Images)
-🎯 Objectif
+```bash
+python main.py
+```
 
-Classification d’images avec réseaux convolutionnels.
+---
 
-⚙️ Dataset
-MNIST
+## 👨‍💻 Auteur
 
-🔧 Méthodes testées
-MLP vs CNN
-MaxPooling vs AveragePooling
-Convolution 1×1
+Ayoub Louraoui
 
-📊 Résultats
-Modèle	Accuracy
-MLP	~92%
-CNN	~98%
-
-🧠 Analyse
-CNN exploite :
-la localité
-le partage des poids
-la hiérarchie des features
-
-🧾 Conclusion
-CNN largement supérieur au MLP pour images
-Padding, stride et pooling influencent fortement les performances
-
-🔄 Partie III – RNN / LSTM / GRU
-
-🎯 Objectif
-Modélisation de séquences.
-
-
-⚙️ Dataset
-Dataset synthétique (classification de séquences)
-
-🔧 Modèles testés
-RNN
-LSTM
-GRU
-
-📊 Résultats
-Modèle	Accuracy	Observation
-RNN	Moyen	Problème de mémoire
-LSTM	Élevé	Stable
-GRU	Élevé	Rapide
-
-🧠 Analyse
-RNN souffre de gradient vanishing
-LSTM/GRU résolvent ce problème avec des portes
-
-🔁 Seq2Seq
-
-🎯 Objectif
-Transformation d’une séquence en une autre.
-
-🔧 Implémentation
-Encodeur GRU
-Décodeur GRU
-Teacher forcing
-Décodage glouton
-
-🧾 Résultat
-Le modèle apprend à transformer une séquence (ex: inversion).
-
-📈 Résumé global
-Type de données	Modèle optimal
-Tabulaire	MLP
-Image	CNN
-Séquence	RNN / LSTM / GRU
-
-🧪 Installation
-pip install torch torchvision torchaudio scikit-learn pandas numpy matplotlib
-
-▶️ Exécution
-python projet_deep_learning_complet.py
-
-🎯 Conclusion finale
-Le projet démontre que :
-
-Le deep learning ne repose pas sur un modèle unique, mais sur l’adaptation des architectures à la nature des données.
-
-MLP → données plates
-CNN → données spatiales
-RNN → données temporelles
